@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-accent="cyan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#02050d">
+  <meta name="description" content="A Solo Leveling style fitness system: daily quests, dungeon generator, exercise database and progress tracking.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Hunter System — Fitness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="scan" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="hdr">
+      <div class="hdr-l">
+        <div class="eyebrow"><span class="dot"></span>SYSTEM INFORMATION</div>
+        <h1 id="hTitle">QUEST INFO:</h1>
+      </div>
+      <div class="hdr-r">
+        <div class="who-row">
+          <div class="who-box"><div class="eyebrow">CURRENT PLAYER</div><div class="who" id="hWho">—</div></div>
+        </div>
+        <div class="tools">
+          <button class="cmdk" data-act="palette" aria-label="Open command palette"><span id="icSearch"></span><span class="cmdk-t">Search or command</span><kbd>Ctrl K</kbd></button>
+          <span class="sync local" id="syncDot"><i></i><span>GUEST</span></span>
+          <span class="clock" title="Local time" id="clock">--:--:--</span>
+          <button class="ibtn" id="btnAccount" data-act="logout" title="Account" aria-label="Account"></button>
+          <button class="ibtn" id="btnSound" data-act="sound" title="Toggle sound" aria-label="Toggle sound"></button>
+          <button class="ibtn" id="btnExport" data-act="export" title="Export save file" aria-label="Export save file"></button>
+          <button class="ibtn" id="btnImport" data-act="import" title="Import save file" aria-label="Import save file"></button>
+          <button class="ibtn" id="btnReset" data-act="reset" title="Reset progress" aria-label="Reset progress"></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside id="side" aria-label="Player status"></aside>
+      <div class="content">
+        <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+        <main id="main"></main>
+      </div>
+    </div>
+    <footer class="foot">General fitness guidance only, not medical advice. Train within your limits. <span class="hide-s">Shortcuts: <kbd>1</kbd>–<kbd>5</kbd> switch tabs · <kbd>Ctrl</kbd> <kbd>K</kbd> search</span></footer>
+  </div>
+
+  <nav class="bnav" id="bnav" aria-label="Sections (mobile)"></nav>
+
+  <div id="auth" class="auth hidden" role="dialog" aria-label="Sign in"></div>
+  <div id="intro" class="intro hidden" role="dialog" aria-label="System intro"></div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div>
+  <div id="palette" class="palette hidden" role="dialog" aria-modal="true" aria-label="Command palette"></div>
+  <div id="notes" class="notes" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="data.js"></script>
+  <script src="data2.js"></script>
+  <script src="icons.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="audio.js"></script>
+  <script src="fx.js"></script>
+  <script src="coach.js"></script>
+  <script src="cloud.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

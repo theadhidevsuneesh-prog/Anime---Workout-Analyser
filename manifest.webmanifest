@@ -1,0 +1,10 @@
+{
+  "name": "Hunter System — Fitness Tracker",
+  "short_name": "Hunter System",
+  "description": "Solo Leveling style daily quests, dungeon generator and exercise database.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#04070f",
+  "theme_color": "#04070f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
